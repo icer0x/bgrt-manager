@@ -1,5 +1,7 @@
 # BGRT Manager
 
+By Blek — [farhanperdana.com](https://farhanperdana.com)
+
 BGRT Manager is a Linux desktop and terminal utility for inspecting the
 firmware-provided ACPI Boot Graphics Resource Table (BGRT) and configuring
 Plymouth/GRUB boot appearance.
