@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+/build/
+/dist/
+/bgrt-manager
+/bgrt-manager-i386
+*.egg-info/
+.venv/
+.pytest_cache/
+.coverage

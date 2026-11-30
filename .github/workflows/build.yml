@@ -1,0 +1,49 @@
+name: Test and build
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install build and test dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y g++ g++-multilib python3-pyqt6 dpkg-dev rpm
+      - name: Run unit tests
+        env:
+          PYTHONPATH: src
+        run: python3 -m unittest discover -s tests -v
+      - name: Check Python and shell syntax
+        run: |
+          python3 -m compileall -q src tests
+          bash -n scripts/*.sh
+      - name: Build binaries and packages
+        run: ./scripts/build-all.sh
+      - name: Validate artifact architectures
+        run: |
+          file bgrt-manager bgrt-manager-i386
+          dpkg-deb --field dist/bgrt-manager_0.4.0_amd64.deb Package Version Architecture
+          dpkg-deb --field dist/bgrt-manager_0.4.0_i386.deb Package Version Architecture
+          rpm --dbpath build/rpmbuild/rpmdb -qp --qf '%{NAME} %{VERSION} %{ARCH}\n' dist/bgrt-manager-0.4.0-1.x86_64.rpm
+          rpm --dbpath build/rpmbuild/rpmdb -qp --qf '%{NAME} %{VERSION} %{ARCH}\n' dist/bgrt-manager-0.4.0-1.i686.rpm
+          tar -tzf dist/bgrt-manager_0.4.0_amd64.tar.gz
+          tar -tzf dist/bgrt-manager_0.4.0_i386.tar.gz
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bgrt-manager-linux-artifacts
+          path: |
+            bgrt-manager
+            bgrt-manager-i386
+            dist/*.tar.gz
+            dist/*.deb
+            dist/*.rpm
+          if-no-files-found: error
