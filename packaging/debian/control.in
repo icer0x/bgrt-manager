@@ -5,7 +5,7 @@ Section: admin
 Priority: optional
 Maintainer: BGRT Manager contributors <bgrt-manager@users.noreply.github.com>
 Homepage: https://farhanperdana.com
-Depends: python3 (>= 3.10), python3-pyqt6, plymouth, policykit-1, grub2-common, initramfs-tools | dracut
+Depends: python3 (>= 3.10), python3-pyqt6, plymouth, pkexec | sudo, grub2-common, initramfs-tools | dracut
 Description: Configure Linux boot display and Plymouth BGRT usage
  BGRT Manager configures the Plymouth theme, quiet BGRT-only boot, or visible
  boot messages through GRUB. Firmware BGRT data remains read-only.

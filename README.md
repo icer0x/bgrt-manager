@@ -63,6 +63,12 @@ Run the test suite:
 PYTHONPATH=src python3 -m unittest discover -s tests -v
 ```
 
+Create a source-only archive:
+
+```sh
+./scripts/build-source-tarball.sh
+```
+
 Build native and 32-bit launchers and all four package variants:
 
 ```sh

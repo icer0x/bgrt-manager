@@ -36,7 +36,8 @@ Run tests and syntax checks first:
 PYTHONPATH=src python3 -m unittest discover -s tests -v
 python3 -m compileall -q src tests
 bash -n scripts/build.sh scripts/build-binaries.sh \
-  scripts/build-deb.sh scripts/build-rpm.sh scripts/build-all.sh
+  scripts/build-deb.sh scripts/build-rpm.sh scripts/build-all.sh \
+  scripts/build-source-tarball.sh
 ```
 
 ## Build launchers
@@ -55,6 +56,29 @@ directory. It is not a self-contained Python runtime and still needs the
 system dependencies described in the user guide. Debian/RPM packages install
 the launcher under `/usr/bin` and the Python application under
 `/usr/lib/bgrt-manager`.
+
+## Create and use a source tarball
+
+Create a source-only archive in `dist/`:
+
+```sh
+./scripts/build-source-tarball.sh
+```
+
+The archive includes the application, native launcher source, tests,
+documentation, packaging metadata, and build scripts. It excludes Git history,
+prebuilt launchers, packages, and generated caches. After extraction, install
+the prerequisites above, run the tests, then build the launchers or packages:
+
+```sh
+tar -xzf dist/bgrt-manager-0.4.0-source.tar.gz
+cd bgrt-manager-0.4.0-source
+PYTHONPATH=src python3 -m unittest discover -s tests -v
+./scripts/build-binaries.sh
+```
+
+The native executable is a small C++ launcher; application logic remains
+Python and requires the documented Python/PyQt6 runtime dependencies.
 
 ## Build installer packages
 
@@ -100,7 +124,8 @@ ELF executable even though most application logic is Python.
 
 ## Package runtime dependencies
 
-The `.deb` declares Python 3.10+, PyQt6, Plymouth, PolicyKit, GRUB, and either
+The `.deb` declares Python 3.10+, PyQt6, Plymouth, `pkexec` (with `sudo` as an
+alternative), GRUB, and either
 `initramfs-tools` or `dracut`. The RPM spec declares the corresponding Fedora/
 RHEL package names, including `python3-pyqt6`, `polkit`, GRUB tools, and dracut.
 These dependencies should be checked against the exact target release; distro
